@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>LucasStudios</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0e0f12">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="topbar">
+    <div class="brand">LucasStudios</div>
+
+    <div class="seg">
+      <button class="tool active" data-tool="select">Selecionar</button>
+      <button class="tool" data-tool="panel">Quadro</button>
+      <button class="tool" data-tool="sticker">Sticker</button>
+      <button class="tool" data-tool="text">Texto</button>
+      <button class="tool" data-tool="bubble">Balão</button>
+    </div>
+
+    <div class="seg">
+      <button id="btnImport" class="warn">Importar</button>
+      <input id="file" type="file" accept="image/png,image/webp,image/jpeg" multiple hidden>
+      <button id="btnSave">Salvar</button>
+      <button id="btnExport" class="ok">Export PNG</button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="layout">
+    <aside id="left">
+      <div class="tabs">
+        <button class="tab active" data-tab="assets">Assets</button>
+        <button class="tab" data-tab="frames">Frames</button>
+      </div>
+
+      <div id="assetsTab" class="tabpane">
+        <div class="subhead">Biblioteca (salva no aparelho)</div>
+        <div id="assetGrid" class="grid"></div>
+        <div class="hint">Toque num asset, depois use a ferramenta “Sticker”.</div>
+      </div>
+
+      <div id="framesTab" class="tabpane hidden">
+        <div class="subhead">Frames (páginas)</div>
+        <div class="frameActions">
+          <button id="btnAddFrame">+ Frame</button>
+          <button id="btnDupFrame">Duplicar</button>
+          <button id="btnDelFrame" class="danger">Excluir</button>
+        </div>
+        <div id="frameList" class="frames"></div>
+        <div class="hint">Você pode criar quantos frames quiser.</div>
+      </div>
+    </aside>
+
+    <main id="center">
+      <canvas id="cv"></canvas>
+      <div id="hud">
+        <div class="pill">2 dedos: zoom/pan • 1 dedo: mover/resize • Página 1080×1920</div>
+      </div>
+    </main>
+
+    <aside id="right">
+      <div class="subhead">Propriedades</div>
+
+      <div class="prop">
+        <div class="lbl">Opacidade</div>
+        <input id="opacity" type="range" min="0" max="100" value="100">
+        <div class="val" id="opacityVal">100%</div>
+      </div>
+
+      <div class="propRow">
+        <button id="btnFront">Trazer p/ frente</button>
+        <button id="btnBack">Mandar p/ trás</button>
+      </div>
+      <div class="propRow">
+        <button id="btnToFront">Topo</button>
+        <button id="btnToBack">Fundo</button>
+      </div>
+
+      <div class="propRow">
+        <button id="btnDelete" class="danger">Excluir</button>
+      </div>
+
+      <div class="subhead">Projeto</div>
+      <div class="hint">
+        Salva offline no seu aparelho (IndexedDB). Se limpar dados do navegador, perde.
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+  </script>
+</body>
+</html>
